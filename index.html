@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BTCUSDT Perp — 최근 4봉 요약</title>
+  <style>
+    :root{
+      --bg:#0b0b0b; --fg:#fff; --muted:#a3a3a3; --bd:rgba(255,255,255,.14);
+      --card:rgba(255,255,255,.03);
+    }
+    body{ margin:18px; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+    h1{ margin:0 0 8px; font-size:20px; letter-spacing:.2px;}
+    .top{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
+    .muted{ color:var(--muted); font-size:12px;}
+    .pill{ border:1px solid var(--bd); border-radius:999px; padding:4px 10px; font-size:12px; }
+    button{ padding:8px 10px; border:1px solid var(--bd); border-radius:10px; background:transparent; color:var(--fg); cursor:pointer; }
+    .row{ display:flex; gap:12px; flex-wrap:wrap; align-items:stretch; }
+    .card{ border:1px solid var(--bd); border-radius:14px; padding:12px; min-width:330px; background:var(--card); flex:1; }
+    .title{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+    td{ text-align:center; padding:8px 6px; }
+    .t{ font-size:11px; color:var(--muted); margin-bottom:4px; }
+    .s{ font-size:16px; font-weight:900; line-height:1.1; margin-top:2px;}
+    .v{ font-size:11px; color:var(--muted); margin-top:4px;}
+    .pos{ color:#16a34a; }
+    .neg{ color:#dc2626; }
+    .alert{ min-height:18px; margin:4px 0 8px; font-size:13px; font-weight:800; }
+    .alert.pos{ color:#16a34a; }
+    .alert.neg{ color:#dc2626; }
+    .volhi{ color:#facc15; font-weight:900; }
+    .notes{ margin-top:14px; }
+    textarea{ width:100%; min-height:280px; resize:vertical; padding:10px 12px; border:1px solid var(--bd); border-radius:14px; background:transparent; color:#fff; font-size:13px; line-height:1.35; }
+    textarea::placeholder{ color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>BTCUSDT Perp — 최근 4봉 요약</h1>
+      <div class="muted">표시: 각 칸은 (시간 → +/− → 거래량). 시간은 KST(UTC+9), 부호는 Close−Open 기준.</div>
+    </div>
+    <span class="pill mono" id="status">READY</span>
+    <button id="refresh">갱신</button>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <div class="title"><b>1H</b><span class="muted mono" id="u1h"></span></div>
+      <div class="alert" id="a1h"></div>
+      <div id="c1h"></div>
+    </div>
+
+    <div class="card">
+      <div class="title"><b>15m</b><span class="muted mono" id="u15m"></span></div>
+      <div class="alert" id="a15m"></div>
+      <div id="c15m"></div>
+    </div>
+
+    <div class="card">
+      <div class="title"><b>5m</b><span class="muted mono" id="u5m"></span></div>
+      <div id="c5m"></div>
+    </div>
+  </div>
+
+  <div class="notes card">
+    <div class="title"><div class="mono"><b>Notes</b></div><div class="muted">로컬 저장(브라우저)</div></div>
+    <textarea id="notes" class="mono" placeholder="여기에 자유롭게 메모하세요. 자동 저장됩니다."></textarea>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
